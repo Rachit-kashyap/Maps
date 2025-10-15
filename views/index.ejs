@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nearby Finder</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>🔍 Nearby Place Finder</h1>
+
+    <form id="searchForm" action="/search" method="POST">
+      <label>📍 Latitude:</label>
+      <input type="text" name="lat" id="lat" required readonly />
+
+      <label>📍 Longitude:</label>
+      <input type="text" name="lon" id="lon" required readonly />
+
+      <label>📏 Radius (in kilometers):</label>
+      <input type="number" name="radius" id="radius" placeholder="5" step="0.5" min="0.5" required />
+
+      <label>🏷️ Select Category:</label>
+      <select name="keyword" required>
+        <option value="restaurant">🍽️ Restaurant</option>
+        <option value="hospital">🏥 Hospital</option>
+        <option value="school">🏫 School</option>
+        <option value="park">🌳 Park</option>
+        <option value="atm">🏧 ATM</option>
+        <option value="cafe">☕ Café</option>
+        <option value="pharmacy">💊 Pharmacy</option>
+        <option value="bank">🏦 Bank</option>
+        <option value="fuel">⛽ Petrol Pump</option>
+        <option value="supermarket">🛒 Supermarket</option>
+      </select>
+
+      <button type="submit">Search</button>
+    </form>
+  </div>
+
+  <script>
+    // 🌍 Auto-detect user location
+    navigator.geolocation.getCurrentPosition((pos) => {
+      document.getElementById("lat").value = pos.coords.latitude;
+      document.getElementById("lon").value = pos.coords.longitude;
+    }, () => {
+      alert("Unable to access location. Please enable GPS.");
+    });
+
+    // 🔁 Convert km → meters before submitting
+    document.getElementById("searchForm").addEventListener("submit", function () {
+      const radiusKm = parseFloat(document.getElementById("radius").value);
+      document.getElementById("radius").value = radiusKm * 1000; // send meters to backend
+    });
+  </script>
+</body>
+</html>

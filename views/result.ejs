@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Search Results</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Results for "<%= keyword %>" (within <%= (radius/1000).toFixed(1) %> km)</h1>
+    <a href="/">← Back</a>
+
+    <% if (results.length > 0) { %>
+      <table>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Address</th>
+          <th>Cuisine</th>
+          <th>Phone</th>
+          <th>Website</th>
+          <th>Latitude</th>
+          <th>Longitude</th>
+          <th>Action</th>
+        </tr>
+        <% results.forEach((r,i) => { %>
+          <tr>
+            <td><%= i+1 %></td>
+            <td><%= r.name %></td>
+            <td><%= r.address %></td>
+            <td><%= r.cuisine %></td>
+            <td><%= r.phone %></td>
+            <td>
+              <% if(r.website && r.website!=='N/A'){ %>
+                <a href="<%= r.website %>" target="_blank"><%=r.website%></a>
+              <% } else { %>
+                N/A
+              <% } %>
+            </td>
+            <td><%= r.lat %></td>
+            <td><%= r.lon %></td>
+            <td>
+              <a href="https://www.google.com/maps?q=<%= r.lat %>,<%= r.lon %>" target="_blank" class="see-btn">See</a>
+            </td>
+          </tr>
+        <% }) %>
+      </table>
+    <% } else { %>
+      <p>No results found.</p>
+    <% } %>
+  </div>
+</body>
+</html>
